@@ -7,7 +7,7 @@ from cv2.typing import MatLike
 type Image = MatLike
 
 
-def load_image(path: str) -> Image:
+def load_image(path: str, rgb: int) -> Image:
     """
     Carrega uma imagem do dispositivo, caso seja possível. 
 
@@ -15,11 +15,12 @@ def load_image(path: str) -> Image:
 
     Arguments:
         path (str): O caminho do arquivo.
+        rgb (int): Flag que determina se a imagem deve ser carregada em cores.
 
     Returns:
         Image: A imagem como uma matriz de píxeis.
     """
-    image = cv.imread(path, cv.IMREAD_GRAYSCALE)
+    image = cv.imread(path, rgb | cv.IMREAD_GRAYSCALE)
 
     if image is None:
         print('Erro: não foi possível carregar a imagem.')
@@ -156,4 +157,3 @@ def increase_image(image: Image):
         Image: A imagem com linhas e colunas adicionadas.
     """
     return increase_cols(increase_rows(image))
-
