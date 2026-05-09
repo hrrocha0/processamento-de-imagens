@@ -8,16 +8,17 @@ if __name__ == '__main__':
     if image is None:
         sys.exit()
 
-    kernel = np.array([
+    mask = np.array([
         [0,  1, 0],
         [1, -4, 1],
         [0,  1, 0],
     ], np.float32)
 
-    blurred = cv.GaussianBlur(image, (3, 3), 0.5)
-    filter = cv.filter2D(blurred, -1, kernel)
+    image = cv.GaussianBlur(image, (3, 3), 0.5)
 
-    sharpened = blurred.astype(np.float32) - filter.astype(np.float32)
-    result = np.clip(sharpened, 0, 255).astype(np.uint8)
+    filter = cv.filter2D(image, -1, mask)
 
-    cv.imwrite('assets/output/Image1-sharpened-2.png', result)
+    image = image.astype(np.float32) - filter.astype(np.float32)
+    image = np.clip(image, 0, 255).astype(np.uint8)
+
+    cv.imwrite('assets/output/Image1-sharpened-2.png', image)

@@ -9,6 +9,6 @@ if __name__ == '__main__':
     if image is None:
         sys.exit()
 
-    enlarged = enlarge_image(image)
+    image = enlarge_image(image)
     
-    cv.imwrite('assets/output/portrait-enlarged-color.png', enlarged)
+    cv.imwrite('assets/output/portrait-enlarged-color.png', image)

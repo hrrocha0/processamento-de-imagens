@@ -8,15 +8,15 @@ if __name__ == '__main__':
     if image is None:
         sys.exit()
 
-    kernel = np.array([
+    mask = np.array([
         [1,  1, 1],
         [1, -8, 1],
         [1,  1, 1],
     ], np.float32)
 
-    filter = cv.filter2D(image, -1, kernel)
+    filter = cv.filter2D(image, -1, mask)
 
-    sharpened = image.astype(np.float32) - filter.astype(np.float32)
-    result = np.clip(sharpened, 0, 255).astype(np.uint8)
+    image = image.astype(np.float32) - filter.astype(np.float32)
+    image = np.clip(image, 0, 255).astype(np.uint8)
 
-    cv.imwrite('assets/output/Image1-sharpened-1.png', result)
+    cv.imwrite('assets/output/Image1-sharpened-1.png', image)

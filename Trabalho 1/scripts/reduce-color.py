@@ -9,6 +9,6 @@ if __name__ == '__main__':
     if image is None:
         sys.exit()
 
-    reduced = reduce_image(image)
+    image = reduce_image(image)
     
-    cv.imwrite('assets/output/portrait-reduced-color.png', reduced)
+    cv.imwrite('assets/output/portrait-reduced-color.png', image)
