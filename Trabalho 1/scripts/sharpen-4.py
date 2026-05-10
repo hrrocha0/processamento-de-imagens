@@ -2,6 +2,9 @@ import numpy as np
 import cv2 as cv
 import sys
 
+"""
+Aguça a imagem Image1.pgm no domínio das frequências com filtro ideal.
+"""
 if __name__ == '__main__':
     image = cv.imread('assets/input/Image1.pgm', cv.IMREAD_GRAYSCALE)
 

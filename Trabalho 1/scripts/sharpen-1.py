@@ -2,6 +2,9 @@ import cv2 as cv
 import numpy as np
 import sys
 
+"""
+Aguça a imagem Image1.pgm com filtro laplaciano de centro -8.
+"""
 if __name__ == '__main__':
     image = cv.imread('assets/input/Image1.pgm', cv.IMREAD_GRAYSCALE)
 

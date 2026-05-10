@@ -3,6 +3,15 @@ import numpy as np
 from cv2.typing import MatLike
 
 def reduce_rows(image: MatLike) -> MatLike:
+    """
+    Reduz o tamanho de uma imagem removendo linhas de forma intercalada.
+
+    Arguments:
+        image (MatLike): A imagem original.
+    
+    Returns:
+        MatLike: A imagem com linhas removidas.
+    """
     reduced = image.astype(np.float32)
     i = 1
 
@@ -16,6 +25,15 @@ def reduce_rows(image: MatLike) -> MatLike:
 
 
 def reduce_cols(image: MatLike) -> MatLike:
+    """
+    Reduz o tamanho de uma imagem removendo colunas de forma intercalada.
+
+    Arguments:
+        image (MatLike): A imagem original.
+    
+    Returns:
+        MatLike: A imagem com colunas removidas.
+    """
     reduced = image.astype(np.float32)
     i = 1
 
@@ -29,10 +47,29 @@ def reduce_cols(image: MatLike) -> MatLike:
 
 
 def reduce_image(image: MatLike) -> MatLike:
+    """
+    Reduz o tamanho de uma imagem usando as funções `reduce_rows` e `reduce_cols`.
+
+    Arguments:
+        image (MatLike): A imagem original.
+    
+    Returns:
+        MatLike: A imagem reduzida.
+    """
     return reduce_cols(reduce_rows(image))
 
 
 def enlarge_rows(image: MatLike) -> MatLike:
+    """
+    Aumenta o tamanho de uma imagem inserindo linhas de forma intercalada, 
+    com as médias entre as linhas existentes.
+
+    Arguments:
+        image (MatLike): A imagem original.
+    
+    Returns:
+        MatLike: A imagem com linhas inseridas.
+    """
     enlarged = image.astype(np.float32)
     i = 1
 
@@ -49,6 +86,16 @@ def enlarge_rows(image: MatLike) -> MatLike:
 
 
 def enlarge_cols(image: MatLike) -> MatLike:
+    """
+    Aumenta o tamanho de uma imagem inserindo colunas de forma intercalada, 
+    com as médias entre as colunas existentes.
+
+    Arguments:
+        image (MatLike): A imagem original.
+    
+    Returns:
+        MatLike: A imagem com colunas inseridas.
+    """
     enlarged = image.astype(np.float32)
     i = 1
 
@@ -65,4 +112,13 @@ def enlarge_cols(image: MatLike) -> MatLike:
 
 
 def enlarge_image(image: MatLike) -> MatLike:
+    """
+    Aumenta o tamanho de uma imagem usando as funções `enlarge_rows` e `enlarge_cols`.
+
+    Arguments:
+        image (MatLike): A imagem original.
+    
+    Returns:
+        MatLike: A imagem aumentada.
+    """
     return enlarge_cols(enlarge_rows(image))

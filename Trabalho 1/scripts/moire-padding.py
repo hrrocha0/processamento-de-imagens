@@ -2,6 +2,9 @@ import numpy as np
 import cv2 as cv
 import sys
 
+"""
+Remove o padrão moiré da imagem moire.png, usando padding.
+"""
 if __name__ == '__main__':
     image = cv.imread('assets/input/moire.png', cv.IMREAD_GRAYSCALE)
 

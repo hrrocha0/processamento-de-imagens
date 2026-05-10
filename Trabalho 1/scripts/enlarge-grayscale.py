@@ -3,6 +3,9 @@ import sys
 
 from images import enlarge_image
 
+"""
+Aumenta a imagem portrait.png em tons de cinza.
+"""
 if __name__ == '__main__':
     image = cv.imread('assets/input/portrait.png', cv.IMREAD_GRAYSCALE)
 

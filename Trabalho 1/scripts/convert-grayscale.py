@@ -1,6 +1,9 @@
 import cv2 as cv
 import sys
 
+"""
+Converte uma imagem para tons de cinza.
+"""
 if __name__ == '__main__':
     if len(sys.argv) < 3:
         sys.exit()

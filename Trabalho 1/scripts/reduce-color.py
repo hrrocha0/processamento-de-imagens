@@ -3,6 +3,9 @@ import sys
 
 from images import reduce_image
 
+"""
+Reduz a imagem portrait-color.png em cores.
+"""
 if __name__ == '__main__':
     image = cv.imread('assets/input/portrait-color.png', cv.IMREAD_COLOR)
 
